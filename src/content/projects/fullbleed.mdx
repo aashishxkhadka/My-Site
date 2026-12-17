@@ -1,6 +1,6 @@
 ---
 title: 'Fullbleed'
-description: 'Fullbleed by Basilpot is a lightweight way to publish content without the overhead of a traditional CMS.'
+description: 'Fullbleed by Basilpot is a lightweight, multitenant content system for publishing simple website content without a full-scale CMS.'
 tagline: 'Publish content without the CMS overhead.'
 url: 'https://fullbleed.basilpot.com'
 status: live
@@ -11,3 +11,27 @@ order: 6
 featured: true
 draft: false
 ---
+
+## The problem
+
+Many websites only need a little editable content: a blog, a few posts, some pages. A full-scale CMS is far more than that needs, with plugins, hosting and updates to look after. Building content editing into every client site from scratch isn't much better.
+
+We kept hitting this on client sites at Basilpot. A clinic or school needs to publish news and blog posts, but a heavy CMS slows the site down and needs constant upkeep. In September 2026 we built Fullbleed: a small, fast content system that any of our sites can read from.
+
+## What we built
+
+Fullbleed is a lightweight, multitenant content system. It ships with a small admin dashboard for content and media, and a public, read-only API that any website can call with an API key.
+
+- **Workspaces:** one signup creates a workspace, so a studio can run many client sites from one place.
+- **Bring your own frontend:** the website fetches content from the API and stays fast and simple.
+- **Cloud or self-hosted:** use the hosted version, or run the open-source version free on your own Cloudflare account. Both run the same code.
+
+This website runs on it too: the blog, stories and resources here are written in Fullbleed and published when the site builds.
+
+## Who it's for
+
+Studios and developers who manage several client sites, and anyone who wants simple content editing without a full CMS.
+
+## Where it is now
+
+Fullbleed is live as a hosted service, and it's open source under the MIT license, so anyone can run it on their own Cloudflare account. It powers the blog on this website today.

@@ -21,6 +21,8 @@ export const byOrder = (a: Ordered, b: Ordered) => a.data.order - b.data.order;
  * (TODO comments don't count). Until then its card links to the client's site.
  */
 export const hasCaseStudy = (item: CollectionEntry<'work'>) => (item.body ?? '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '').trim().length > 0;
+/** A product gets its own page at /projects/<id>/ once its MDX has a body (the story); otherwise its card links out. */
+export const hasProductPage = (item: CollectionEntry<'projects'>) => (item.body ?? '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/^import .*$/gm, '').trim().length > 0;
 export const workHref = (item: CollectionEntry<'work'>) => (hasCaseStudy(item) ? `/work/${item.id}/` : (item.data.clientUrl ?? '/work/'));
 
 /** Newest content date (updatedDate, else pubDate) of a list: the page's <lastmod> in the sitemap. */

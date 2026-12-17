@@ -14,7 +14,7 @@ const crumbs = [{ label: 'Projects', href: '/projects/' }];
 
 <Layout
   rawTitle="Products Built at Basilpot | Aashish Khadka"
-  description="Products built and run at Basilpot: LINKS, Reviewpot, TravelFast, HQ Nepal, Launch Bunch, Fullbleed and Ash & Moss."
+  description="Products built and run at Basilpot: Wepilo, LINKS, Reviewpot, TravelFast, HQ Nepal, Launchbunch, Fullbleed and Ash & Moss."
   pageType="CollectionPage"
   breadcrumbs={crumbs}
   schema={[
@@ -22,7 +22,7 @@ const crumbs = [{ label: 'Projects', href: '/projects/' }];
     ...projects.map((p) => productNode({ name: p.data.title, description: p.data.description, url: p.data.url, type: p.data.schemaType, applicationCategory: p.data.applicationCategory, image: p.data.screenshot?.src })),
   ]}
 >
-  <PageHeader title="Built at Basilpot." kicker="Projects" lead="Alongside client work, we build and run products of our own. Each one started as a problem worth solving." breadcrumbs={crumbs}>
+  <PageHeader title="Building at Basilpot." kicker="Projects" lead="Alongside client work, we build and run products of our own. Each one started as a problem worth solving." breadcrumbs={crumbs}>
     <div class="mt-9"><Button href={BASILPOT.url} variant="outline">Visit Basilpot</Button></div>
   </PageHeader>
 

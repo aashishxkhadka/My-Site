@@ -38,8 +38,9 @@ const posts = (await getPublished('blog')).sort(byNewest).slice(0, 3); // always
 const clients = (await getCollection('clients')).sort(byOrder);
 // Homepage shows a curated row (featured: true in clients.yaml); the full wall lives on /work/.
 const featuredClients = clients.filter((c) => c.data.logo && c.data.featured).slice(0, 10);
-// One line of products here; the full list lives on /projects/.
-const productRow = projects.slice(0, 4);
+// One line of products here, hand-picked in this order; the full list lives on /projects/.
+const HOME_PRODUCTS = ['wepilo', 'launchbunch', 'hq-nepal', 'reviewpot'];
+const productRow = HOME_PRODUCTS.map((id) => projects.find((p) => p.id === id)).filter((p) => p !== undefined);
 
 // Homepage reviews: featured: true in testimonials.yaml, in order.
 const testimonials = (await getPublished('testimonials')).filter((t) => t.data.featured).sort(byOrder).slice(0, 7);
@@ -161,7 +162,7 @@ const testimonials = (await getPublished('testimonials')).filter((t) => t.data.f
     projects.length > 0 && (
       <section class="pt-24 md:pt-36" aria-labelledby="products">
         <div class="wrap">
-          <SectionHeader id="products" kicker="Products" title="Built at Basilpot." lead="Alongside client work, we build and run products of our own." />
+          <SectionHeader id="products" kicker="Products" title="Building at Basilpot." lead="Alongside client work, we build and run products of our own." />
         </div>
         <ul class="product-row wrap flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 lg:grid lg:snap-none lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
           {productRow.map((p) => (
